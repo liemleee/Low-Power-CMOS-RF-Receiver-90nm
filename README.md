@@ -1,5 +1,7 @@
 # Low-Power CMOS RF Receiver · 90 nm
 
+**[Mở trang web theo dõi tiến độ](https://liemleee.github.io/Low-Power-CMOS-RF-Receiver-90nm/)** · [Checklist trên GitHub](docs/README.md)
+
 **Design and Post-Layout Verification of a Low-Power CMOS RF Receiver with Integrated Analog Baseband and SAR ADC**
 
 Thiết kế và kiểm chứng hậu layout bộ thu RF CMOS công suất thấp tích hợp khối băng gốc tương tự và SAR ADC.
