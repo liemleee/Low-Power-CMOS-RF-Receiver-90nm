@@ -76,13 +76,10 @@ Cần chốt PDK, độ nhạy, mức nhiễu kênh lân cận và toàn thang A
 - [11 · Mô hình MATLAB](11_MATLAB/README.md)
 - [12 · Đề cương và nhật ký khóa luận](12_Documentation/README.md)
 
-## Lộ trình
+## Lộ trình và tiến độ
 
-- [x] Đề xuất kiến trúc và lập kế hoạch kiểm chứng.
-- [ ] Kiểm tra khả năng tái sử dụng [Op-Amp](https://github.com/liemleee/two-stage-cmos-opamp-gpdk090), [Bandgap](https://github.com/liemleee/bandgap_reference) và [LDO](https://github.com/liemleee/Design-LDO-).
-- [ ] Thiết kế comparator, CDAC, logic SAR và kiểm chứng một ADC trước khi nhân đôi cho I/Q.
-- [ ] Ghép LPF, PGA và ADC, kiểm tra tải động và độ méo.
-- [ ] Hoàn thiện LNA và mixer, tích hợp hai nhánh, đối chiếu với mô hình băng gốc.
-- [ ] Thực hiện DRC, LVS, PEX và so sánh trước/sau layout ở cùng điều kiện.
+**[Xem 10 giai đoạn và checklist](docs/README.md)** · [Cập nhật tiến độ](https://github.com/liemleee/Low-Power-CMOS-RF-Receiver-90nm/edit/main/docs/README.md)
+
+Trang web trong [docs/index.html](docs/index.html) đọc trực tiếp checklist khi triển khai GitHub Pages từ `main /docs`. Mỗi đầu việc có trọng số bằng nhau.
 
 **Quản lý dữ liệu** — Kiểm tra quyền chia sẻ từng tệp trước khi commit. Giữ PDK, model công nghệ và giấy phép Cadence ngoài kho.

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiến độ khóa luận · RF Receiver</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#142f3a;font:16px/1.55 system-ui,sans-serif}main{width:min(930px,92%);margin:34px auto}nav,summary,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{margin-bottom:22px;flex-wrap:wrap}a{color:#006c64;font-weight:600;text-underline-offset:4px}header{background:#102f3c;color:white;padding:clamp(20px,5vw,44px);border-radius:22px}small{letter-spacing:.12em;font-weight:700;color:#83e3cf}h1{font-size:clamp(25px,5vw,40px);line-height:1.2;margin:14px 0}strong{font-size:34px;color:#83e3cf}progress{display:block;width:100%;height:12px;accent-color:#29d3af;margin:14px 0}header a{color:#a1f5dc}button{font:inherit;background:white;color:#184350;border:1px solid #cbdadb;border-radius:30px;padding:7px 16px;cursor:pointer}button[aria-pressed=true]{background:#11594f;color:white}section{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 14px}details{background:white;border:1px solid #d7e2e4;border-radius:14px;margin:10px 0;padding:16px 20px}details.active{border-left:5px solid #008071}summary{cursor:pointer;font-weight:650}summary::-webkit-details-marker{display:none}summary:after{content:'+'}details[open] summary:after{content:'−'}span{margin-left:auto;white-space:nowrap;color:#00675b}ul{padding:0;list-style:none}li{padding:9px 0;border-top:1px solid #edf2f3;display:flex;gap:10px}li:before{content:'○';color:#577981}.done:before{content:'✓';color:#007c65}footer{font-size:14px;color:#49636b;margin:24px 0}
+</style>
+<main><nav><a href="https://github.com/liemleee/Low-Power-CMOS-RF-Receiver-90nm">← GitHub / liemleee</a><a href="https://github.com/liemleee/Low-Power-CMOS-RF-Receiver-90nm/edit/main/docs/README.md">Cập nhật tiến độ ↗</a></nav>
+<header><small>RF RECEIVER &nbsp; / &nbsp; CMOS 90 NM</small><h1>Lộ trình khóa luận</h1><div id="stats" aria-live="polite">Đang đọc tiến độ…</div></header>
+<section id="filters"></section><div id="list"></div>
+<footer>Mỗi đầu việc có cùng trọng số. Để cập nhật cho mọi thiết bị, chọn “Cập nhật tiến độ”, đổi [ ] thành [x] rồi lưu commit trên GitHub. Tải lại trang sau khi Pages triển khai xong. <a href="https://github.com/liemleee/Low-Power-CMOS-RF-Receiver-90nm/blob/main/docs/README.md">Xem checklist gốc</a></footer></main>
+<script>
+const byId=id=>document.getElementById(id);
+function parse(md){
+ return md.split(/^## /m).slice(1).map(block=>{
+ const title=block.split('\n')[0],url=block.match(/\[Tài liệu khối\]\(([^)]+)\)/)[1];
+ if(!url.startsWith('https://github.com/liemleee/Low-Power-CMOS-RF-Receiver-90nm/blob/'))throw Error();
+ const tasks=Array.from(block.matchAll(/^- \[([ xX])\] (.+)$/gm),m=>({ok:m[1]!==' ',name:m[2]}));
+ return {title,url,tasks,n:tasks.filter(t=>t.ok).length,complete:tasks.every(t=>t.ok)}
+ })
+}
+function add(parent,tag,str){let el=document.createElement(tag);el.textContent=str;parent.append(el);return el}
+function render(md){
+ const stages=parse(md),all=stages.flatMap(s=>s.tasks),n=all.filter(t=>t.ok).length,next=stages.find(s=>!s.complete);
+ if(!all.length)throw Error();
+ const box=byId('stats');box.replaceChildren();
+ const row=add(box,'div',n+' / '+all.length+' đầu việc');row.className='row';add(row,'strong',Math.round(100*n/all.length)+'%');
+ const bar=add(box,'progress','');bar.max=all.length;bar.value=n;bar.setAttribute('aria-label','Tiến độ chung');
+ if(next){add(box,'b','Tiếp theo · '+next.title);add(box,'div',next.tasks.find(t=>!t.ok).name)}
+ else add(box,'b','Đã hoàn thành toàn bộ checklist');
+ function show(i){
+ const list=byId('list');list.replaceChildren();
+ Array.from(byId('filters').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ for(const s of stages.filter(s=>!i||s.complete===(i===2))){
+ const card=add(list,'details','');if(s===next){card.open=true;card.className='active'}
+ const head=add(card,'summary',s.title);add(head,'span',s.n+' / '+s.tasks.length);
+ const ul=add(card,'ul','');for(const t of s.tasks)add(ul,'li',t.name).className=t.ok?'done':'';
+ add(card,'a','Tài liệu khối ↗').href=s.url;
+ }
+ if(!list.children.length)list.textContent='Không có giai đoạn phù hợp.';
+ }
+ ;['Tất cả','Chưa xong','Đã xong'].forEach((t,i)=>add(byId('filters'),'button',t).onclick=()=>show(i));show(0)
+}
+fetch('README.md',{cache:'no-store'}).then(r=>r.text()).then(render).catch(()=>byId('stats').textContent='Không đọc được tiến độ. Xem checklist gốc ở cuối trang.');
+</script></html>
