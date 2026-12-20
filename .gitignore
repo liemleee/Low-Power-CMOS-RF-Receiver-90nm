@@ -1,0 +1,19 @@
+# Local technology and environment
+[Pp][Dd][Kk]/
+cds.lib
+.cdsinit
+.cdsenv
+.env
+license.dat
+# Cadence sessions and generated data
+CDS.log*
+*.cdslck*
+*.lck
+*.log
+psf*/
+simulation/
+*.raw
+*.trn
+*.asv
+slprj/
+.DS_Store
